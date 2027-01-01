@@ -229,6 +229,15 @@ export default function HomePage() {
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4 3L9 6.5L4 10" stroke="rgba(255,255,255,0.4)" strokeWidth="1.3" strokeLinecap="round"/></svg>
         </Link>
 
+        {/* GAME NIGHT */}
+        <Link href="/game-night" style={{ background: '#C8821A', padding: '10px 15px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textDecoration: 'none' }}>
+          <div>
+            <p style={{ color: '#fff', fontSize: 12, fontFamily: '-apple-system, sans-serif', fontWeight: 700 }}>🎲 Game Night</p>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 10, fontFamily: '-apple-system, sans-serif', marginTop: 1 }}>Boy, Girl, Animal, Place, Thing — play with family</p>
+          </div>
+          <span style={{ color: '#fff', fontSize: 14 }}>›</span>
+        </Link>
+
         {/* DO YOU KNOW JAMAICA? — ownership trivia */}
         <OwnershipTrivia variant="home" />
 
