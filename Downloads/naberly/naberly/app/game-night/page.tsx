@@ -264,10 +264,19 @@ export default function GameNightPage() {
 
         {room?.status === 'review' && (
           <>
-            {isHost && <p style={{ ...small, ...gap }}>Tap an answer to reject it. Tap again to allow it.</p>}
+            {isHost && <p style={{ ...small, ...gap }}>Tap an answer to reject it. Tap again to allow it. Use −5 or +5 to change points.</p>}
             {state.results?.map((r: any) => (
               <div key={r.id} style={box}>
-                <p style={{ fontWeight: 700, ...gap }}>{nameOf(r.id)} · {r.pts} points</p>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, ...gap }}>
+                  <p style={{ fontWeight: 700 }}>{nameOf(r.id)} · {r.pts} points</p>
+                  {isHost && (
+                    <span style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+                      <button className="pill" aria-label="Take away 5 points" onClick={() => act('minus', r.id)}>−5</button>
+                      <button className="pill" aria-label="Add 5 points" onClick={() => act('plus', r.id)}>+5</button>
+                    </span>
+                  )}
+                </div>
+                {!!r.adjust && <p style={{ ...small, ...gap }}>Host changed: {r.adjust > 0 ? '+' : ''}{r.adjust}</p>}
                 {columns.map((label, i) => (
                   <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 4 }}>
                     <button disabled={!isHost} onClick={() => act('reject', r.id, i + 1)}
