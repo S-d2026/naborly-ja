@@ -238,6 +238,15 @@ export default function HomePage() {
           <span style={{ color: '#fff', fontSize: 14 }}>›</span>
         </Link>
 
+        {/* GUESS GAMES */}
+        <Link href="/guess" style={{ background: '#2D5A2E', padding: '10px 15px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textDecoration: 'none' }}>
+          <div>
+            <p style={{ color: '#fff', fontSize: 12, fontFamily: '-apple-system, sans-serif', fontWeight: 700 }}>🕵🏾 Guess Di Naber &amp; Guess Di Business</p>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 10, fontFamily: '-apple-system, sans-serif', marginTop: 1 }}>5 clues or less — Barbary Hall first</p>
+          </div>
+          <span style={{ color: '#fff', fontSize: 14 }}>›</span>
+        </Link>
+
         {/* DO YOU KNOW JAMAICA? — ownership trivia */}
         <OwnershipTrivia variant="home" />
 
